@@ -1,0 +1,4 @@
+-r requirements.txt
+
+gunicorn>=22.0
+psycopg[binary]>=3.2

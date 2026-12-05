@@ -1,0 +1,56 @@
+/* --- Care shortcuts, answer tools, follow-ups, account and analytics --- */
+.care-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.care-link {
+  padding: 6px var(--space-3);
+  font-size: var(--text-sm); font-weight: 600;
+  color: inherit; text-decoration: none;
+  background: var(--bg-surface);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+}
+.care-link:hover { background: var(--bg-hover); }
+
+.msg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
+.feedback { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--text-tertiary); }
+.tool-button {
+  padding: 4px var(--space-3);
+  font-size: var(--text-xs); color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+.tool-button:hover:not(:disabled) { border-color: var(--brand); }
+.tool-button:disabled { opacity: .55; cursor: default; }
+.tool-button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--text-inverse); }
+
+#mic[aria-pressed="true"] { color: var(--triage-emergency-dot); background: var(--triage-emergency-bg); }
+#mic[hidden] { display: none; }
+
+.followup {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  margin-top: var(--space-3); padding: var(--space-3);
+  background: var(--brand-subtle);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-md);
+}
+.followup-title { font-size: var(--text-sm); font-weight: 600; color: var(--brand-text); }
+.followup-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); }
+.followup-row small { display: block; font-size: var(--text-2xs); color: var(--text-tertiary); }
+.followup-choice { display: flex; gap: var(--space-1); flex-shrink: 0; }
+.followup > .button { align-self: flex-start; }
+
+.account-link { display: flex; align-items: center; gap: var(--space-2); color: inherit; text-decoration: none; }
+@media (max-width: 680px) {
+  .topbar .account-name { display: none; }
+  .topbar .brand-mark ~ .brand-text strong { font-size: var(--text-sm); }
+  .followup-row { gap: var(--space-2); }
+}
+@media (max-width: 380px) {
+  .topbar .brand-text { display: none; }
+}
+.analytics-days { grid-column: 1 / -1; }
+.settings-grid { display: grid; gap: var(--space-4); max-width: 560px; }
+.settings-grid form { display: flex; flex-direction: column; gap: var(--space-3); }
+.settings-grid h2 { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+.analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: var(--space-4); }

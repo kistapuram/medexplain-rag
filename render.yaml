@@ -1,0 +1,22 @@
+# Render blueprint: New + > Blueprint > pick this repository.
+services:
+  - type: web
+    name: medexplain-rag
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-flash-lite-latest
+      # A PostgreSQL URL (for example from neon.tech). Left empty, the app uses
+      # SQLite, which the free plan wipes on every restart.
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

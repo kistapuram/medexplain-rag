@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}MedExplain — clear guidance for how you feel{% endblock %}
+{% block description %}Describe your symptoms and get clear, referenced health guidance, urgency advice and safe self-care options.{% endblock %}
+
+{% block main %}
+<main id="main" class="min-w-0">
+
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="mx-auto grid max-w-[1180px] items-center gap-12 px-6 pb-20 pt-14 md:pt-20 lg:grid-cols-[1.08fr_.92fr] lg:gap-10 lg:pb-28">
+      <div>
+        <p class="badge-pulse inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-subtle px-3 py-1 text-xs font-medium text-brand-text" data-enter>
+          Symptom guidance, any time of day
+        </p>
+
+        <h1 class="display mt-6 text-4xl text-ink sm:text-5xl lg:text-6xl" data-split>
+          Understand your symptoms. <em class="text-gradient">Know your next step.</em>
+        </h1>
+
+        <p class="mt-6 max-w-[54ch] text-md leading-relaxed text-ink-2 sm:text-lg" data-enter>
+          Tell us how you feel in your own words, or add a photo. You will see what it could be,
+          how soon to seek care, and what may help, with the medical references behind it.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3" data-enter>
+          <a class="button button--primary button--lg" href="{{ url_for('pages.assess') }}" data-magnetic>
+            Start a consultation {{ ui.icon('arrow', class='icon-nudge') }}
+          </a>
+          {% if demo_mode and not current_user %}{{ ui.demo_button('Continue as guest', 'button button--lg') }}{% endif %}
+          <a class="button button--lg" href="#how-it-works">How it works</a>
+        </div>
+
+        <p class="mt-6 flex max-w-[52ch] items-start gap-2 text-sm text-ink-3" data-enter>
+          {{ ui.icon('shield', class='mt-0.5 size-4 shrink-0 text-brand') }}
+          This is health information, not a diagnosis. In an emergency, call 112 or your local
+          emergency number straight away.
+        </p>
+      </div>
+
+      <div class="preview p-5 sm:p-6" id="preview" data-enter data-tilt="3" aria-label="Example result">
+        <div class="flex items-center justify-between gap-3">
+          <p class="eyebrow">Your summary</p>
+          <span class="pill pill--muted">Example</span>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-3">
+          <div class="flow-node">
+            <p class="eyebrow">You describe</p>
+            <p class="mt-1 font-medium text-ink">A cough</p>
+            <p class="mt-1 text-xs text-ink-3">in everyday words</p>
+          </div>
+          <div class="flow-node">
+            <p class="eyebrow">We check</p>
+            <p class="mt-1 font-medium text-ink">Warning signs</p>
+            <p class="mt-1 text-xs text-ink-3">and health references</p>
+          </div>
+          <div class="flow-node border-brand-border bg-brand-subtle">
+            <p class="eyebrow">You learn</p>
+            <p class="mt-1 font-medium text-brand-text">What it could be</p>
+            <p class="mt-1 text-xs text-ink-3">and what to do next</p>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-md border border-line bg-sunken p-4">
+          <div class="flex items-baseline justify-between gap-3 text-xs text-ink-3">
+            <span>Possible condition: Bronchitis</span>
+            <span>Possible match</span>
+          </div>
+          <div class="meter-track mt-3"><div class="meter-fill meter-fill--strong w-[62%]"></div></div>
+          <p class="mt-3 text-xs text-ink-2">Book an appointment in the coming days, sooner if breathing becomes difficult.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-surface" aria-label="What is covered">
+    <dl class="mx-auto grid max-w-[1180px] grid-cols-2 gap-px bg-line md:grid-cols-4" data-reveal="group">
+      {% for value, label, note in [
+        (counts.conditions, 'common conditions', 'with typical symptoms'),
+        (counts.symptoms, 'symptoms recognised', 'in everyday language'),
+        (counts.documents, 'health topics', 'open to read in full'),
+        (counts.otc, 'pharmacy remedies', 'with safety checks'),
+      ] %}
+        <div class="bg-surface px-6 py-8">
+          <dd class="font-mono text-4xl font-semibold tracking-tighter text-ink" data-count="{{ value }}">{{ value }}</dd>
+          <dt class="mt-2 text-sm font-medium text-ink">{{ label }}</dt>
+          <p class="text-xs text-ink-3">{{ note }}</p>
+        </div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  <section class="mx-auto max-w-[1180px] px-6 py-20 lg:py-28" aria-labelledby="features-title">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">Our services</p>
+      <h2 id="features-title" class="display mt-3 text-3xl text-ink sm:text-4xl">Care guidance that is easy to follow.</h2>
+      <p class="mt-4 text-md leading-relaxed text-ink-2">
+        Plain answers, clear urgency advice, and a record you can take to your doctor.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-6" data-reveal="group">
+      {% for span, icon, title, text in [
+        ('md:col-span-3', 'chat', 'Talk it through', 'Describe your symptoms by typing or speaking. Answer a few follow-up questions to make the picture clearer.'),
+        ('md:col-span-3', 'image', 'Show us', 'Add a photo of a rash, wound or swelling alongside your description.'),
+        ('md:col-span-2', 'shield', 'Urgency check', 'Warning signs are checked first, so you know whether to get help now or can wait.'),
+        ('md:col-span-2', 'pill', 'Self-care options', 'Pharmacy options filtered by your age, pregnancy, conditions and allergies.'),
+        ('md:col-span-2', 'link', 'Referenced answers', 'See which symptoms led to each suggestion and the references behind it.'),
+        ('md:col-span-3', 'history', 'Your health records', 'Keep past consultations with your own notes, and print a summary for your appointment.'),
+        ('md:col-span-3', 'bulb', 'Health library', 'Look up conditions, medicines and health topics whenever you need them.'),
+      ] %}
+        <article class="bento {{ span }}" data-spotlight>
+          <div>{{ ui.icon(icon, class='bento-icon') }}</div>
+          <h3>{{ title }}</h3>
+          <p>{{ text }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="how-it-works" class="border-y border-line bg-surface" aria-labelledby="steps-title">
+    <div class="mx-auto grid max-w-[1180px] gap-12 px-6 py-20 lg:grid-cols-[.8fr_1.2fr] lg:py-28">
+      <div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+        <p class="eyebrow">How it works</p>
+        <h2 id="steps-title" class="display mt-3 text-3xl text-ink sm:text-4xl">Four simple steps.</h2>
+        <p class="mt-4 text-md leading-relaxed text-ink-2">From describing how you feel to knowing what to do.</p>
+        <a class="button mt-6" href="{{ url_for('pages.about') }}">Learn more {{ ui.icon('arrow', class='icon-nudge') }}</a>
+      </div>
+
+      <ol class="timeline">
+        <span class="timeline-rail" aria-hidden="true"></span>
+        <span class="timeline-fill" data-scrub-fill aria-hidden="true"></span>
+        {% for title, text in [
+          ('Describe how you feel', 'Use your own words, say what you do not have, and add a photo if it helps.'),
+          ('We check for warning signs', 'Symptoms that may need urgent attention are flagged first.'),
+          ('See what it could be', 'Possible conditions are listed with the reasons and references for each.'),
+          ('Take the next step', 'Read self-care advice, learn when to see a doctor, and save the summary.'),
+        ] %}
+          <li class="timeline-step" data-reveal>
+            <span class="timeline-dot" aria-hidden="true">{{ loop.index }}</span>
+            <h3 class="font-serif text-xl tracking-tight text-ink">{{ title }}</h3>
+            <p class="mt-2 max-w-[56ch] text-base text-ink-2">{{ text }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  {# ───────────── Safety ───────────── #}
+  <section class="mx-auto max-w-[1180px] px-6 py-20 lg:py-28" aria-labelledby="safety-title">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow">Safety first</p>
+        <h2 id="safety-title" class="display mt-3 text-3xl text-ink sm:text-4xl">Know how urgently you may need care.</h2>
+        <p class="mt-4 text-md leading-relaxed text-ink-2">
+          Every result is given one of four urgency levels. In an emergency we do not suggest
+          medicines; we tell you to get help immediately.
+        </p>
+      </div>
+
+      <ul class="grid gap-3 sm:grid-cols-2" data-reveal="group">
+        {% for level, name, text in [
+          ('emergency', 'Emergency', 'Call an ambulance now. No self-care is suggested.'),
+          ('urgent', 'Urgent', 'See a clinician today.'),
+          ('routine', 'Routine', 'Book an appointment in the coming days.'),
+          ('self-care', 'Self-care', 'Manage at home, with clear signs for when to stop.'),
+        ] %}
+          <li class="triage triage--{{ level }} flex-col gap-1!">
+            <strong class="text-base">{{ name }}</strong>
+            <span>{{ text }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="marquee mt-16" aria-hidden="true" data-reveal>
+      {% for _ in range(2) %}
+        <div class="marquee-track">
+          {% for name in conditions %}<span class="tag tag--missing px-3! py-1.5! text-xs!">{{ name }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <p class="mt-3 text-center text-xs text-ink-3" data-reveal>
+      {{ counts.conditions }} common conditions covered — <a href="{{ url_for('pages.conditions') }}">browse them all</a>.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-[1180px] px-6 pb-20 lg:pb-28">
+    <div class="cta-panel px-6 py-14 text-center sm:px-12 sm:py-20" data-reveal>
+      <h2 class="display mx-auto max-w-[18ch] text-3xl sm:text-5xl">Not feeling well?</h2>
+      <p class="mx-auto mt-5 max-w-[52ch] text-md leading-relaxed text-white/75">
+        Start a consultation and get clear guidance on what to do next.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a class="button button--onbrand button--lg" href="{{ url_for('pages.assess') }}" data-magnetic>
+          Start a consultation {{ ui.icon('arrow', class='icon-nudge') }}
+        </a>
+        <a class="button button--glass button--lg" href="{{ url_for('pages.checker') }}">Use the symptom checker</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/home.js') }}"></script>
+{% endblock %}

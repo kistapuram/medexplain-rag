@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}About — MedExplain{% endblock %}
+{% block description %}How MedExplain guides you, how your information is used, and what it cannot do.{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner page-inner--narrow">
+
+    {{ ui.breadcrumbs([('About', none)]) }}
+
+    <header class="page-head page-head--stacked">
+      <div>
+        <p class="eyebrow" data-enter>About</p>
+        <h1 data-enter>About MedExplain</h1>
+        <p class="lede" data-enter>
+          MedExplain helps you organise what you are feeling, understand how urgent it may be,
+          and prepare for a conversation with a healthcare professional.
+        </p>
+      </div>
+    </header>
+
+    <div class="callout callout--warn" data-enter>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6A2 2 0 0022 18L13.7 3.9a2 2 0 00-3.4 0z"/>
+      </svg>
+      <div>
+        <strong>This is not a diagnosis, and it is not a doctor.</strong>
+        <p>
+          It cannot examine you, order a test, or know your history. It is a way to organise
+          what you are feeling and see what published guidance says about it, before you speak
+          to someone who can actually assess you.
+        </p>
+      </div>
+    </div>
+
+    <section class="detail-section" data-enter>
+      <h2>Your consultation</h2>
+      <ol class="steps">
+        <li><strong>You describe your symptoms</strong><p>Type or speak in everyday language and add a photo if it helps. Tell us what you do not have, too.</p></li>
+        <li><strong>Warning signs are checked first</strong><p>Symptoms that may need emergency or same-day care are flagged before anything else.</p></li>
+        <li><strong>Possible conditions are explained</strong><p>Each suggestion shows which of your symptoms support it and which references describe it.</p></li>
+        <li><strong>You get a next step</strong><p>Self-care advice where appropriate, and signs that mean you should see a doctor.</p></li>
+      </ol>
+    </section>
+
+    <section class="detail-section" data-reveal>
+      <h2>Medicines: what it will and won't do</h2>
+      <div class="two-col">
+        <div class="col-card col-card--yes">
+          <h3>It will</h3>
+          <ul class="list">
+            <li>Suggest over-the-counter options for symptom relief</li>
+            <li>Give label doses for adults and children</li>
+            <li>Filter out medicines unsafe for your age, pregnancy, conditions or allergies — and tell you what it removed and why</li>
+            <li>Name prescription drugs and explain why they need a clinician</li>
+            <li>Tell you when to stop self-treating</li>
+          </ul>
+        </div>
+        <div class="col-card col-card--no">
+          <h3>It won't</h3>
+          <ul class="list">
+            <li>Prescribe antibiotics, steroids or any prescription-only medicine</li>
+            <li>Suggest anything at all when the triage is an emergency</li>
+            <li>Tell you to stop or change a medicine a doctor prescribed</li>
+            <li>Replace reading the label on your own product</li>
+            <li>Pretend a photograph can confirm anything</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" data-reveal>
+      <h2>Your privacy</h2>
+      <ul class="list">
+        <li>Your saved consultations are shown only to you when you are signed in.</li>
+        <li>The text and photos you submit may be processed by a third-party AI service to prepare your guidance. Please leave out names and other details that identify you.</li>
+        <li>We keep anonymous usage totals to improve the service.</li>
+        <li>You can download or delete your records, or delete your account, at any time.</li>
+        <li>Guest accounts are temporary and are cleared after about a day.</li>
+      </ul>
+    </section>
+
+    <section class="detail-section" data-reveal>
+      <h2>What it cannot do</h2>
+      <ul class="list list--warn">
+        <li>It is not a doctor and does not give a diagnosis.</li>
+        <li>It covers a limited set of common conditions and can miss or misjudge a problem.</li>
+        <li>It cannot examine you, order tests or see your medical history.</li>
+        <li>Photos cannot show depth, warmth, pain or change over time.</li>
+        <li>If you feel seriously unwell, seek care even if the result here sounds reassuring.</li>
+      </ul>
+    </section>
+
+    <footer class="detail-foot" data-reveal>
+      <p class="detail-note">{{ disclaimer }}</p>
+    </footer>
+
+  </div>
+</main>
+{% endblock %}

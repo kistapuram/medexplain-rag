@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+node_modules/
+instance/
+legacy/
+tests/
+**/__pycache__/
+.pytest_cache/
+.git/
+*.docx

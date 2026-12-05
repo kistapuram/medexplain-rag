@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+
+{% block title %}Analytics — MedExplain{% endblock %}
+
+{% macro bars(title, rows) %}
+<section class="insight">
+  <div class="insight-head"><h2>{{ title }}</h2></div>
+  {% set peak = [rows | map(attribute='n') | max | default(0), 1] | max if rows else 1 %}
+  {% for row in rows %}
+    <div class="contribution">
+      <span>{{ row.name or row.date }}</span>
+      <div class="contribution-bar"><i style="width: {{ (100 * row.n / peak) | round | int }}%"></i></div>
+      <code>{{ row.n }}</code>
+    </div>
+  {% else %}
+    <p class="field-hint">Nothing recorded yet.</p>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro days(rows) %}
+{% set peak = [rows | map(attribute='n') | max, 1] | max %}
+<section class="insight analytics-days">
+  <div class="insight-head"><h2>Last {{ rows | length }} days</h2><span>{{ rows | sum(attribute='n') }} assessments</span></div>
+  <div class="spark" role="img" aria-label="Assessments per day">
+    {% for row in rows %}
+      <div class="spark-bar {{ 'has-value' if row.n }}" title="{{ row.date }}: {{ row.n }}">
+        <i style="height: {{ [8, (100 * row.n / peak) | round | int] | max if row.n else 3 }}%"></i>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="spark-axis"><span>{{ rows[0].date }}</span><span>Today</span></div>
+</section>
+{% endmacro %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner">
+    {{ ui.breadcrumbs([('Analytics', none)]) }}
+    {% call ui.page_head('Administrator', 'Usage analytics', 'Aggregate counts only. No messages, names or notes are shown here.') %}
+      {{ ui.stat_tile(data.users, 'accounts') }}
+      {{ ui.stat_tile(data.assessments, 'assessments') }}
+      {{ ui.stat_tile(data.with_images, 'with images') }}
+      {{ ui.stat_tile('—' if data.helpful_pct is none else data.helpful_pct ~ '%', 'helpful (' ~ data.rated ~ ' rated)', false) }}
+      {{ ui.stat_tile('—' if data.p50_ms is none else data.p50_ms ~ ' ms', 'median latency', false) }}
+      {{ ui.stat_tile('—' if data.p95_ms is none else data.p95_ms ~ ' ms', 'p95 latency', false) }}
+    {% endcall %}
+    <div class="analytics-grid">
+      {{ days(data.timeline) }}
+      {{ bars('Triage mix', data.levels) }}
+      {{ bars('Leading conditions', data.conditions) }}
+      {{ bars('Most reported symptoms', data.symptoms) }}
+    </div>
+  </div>
+</main>
+{% endblock %}

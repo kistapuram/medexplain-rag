@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% import "components/ui.html" as ui %}
+{% import "components/auth.html" as auth %}
+
+{% block title %}Account — MedExplain{% endblock %}
+
+{% block main %}
+<main class="page" id="main">
+  <div class="page-inner">
+    {{ ui.breadcrumbs([('Account', none)]) }}
+    {{ ui.page_head('Your account', current_user.name, 'Guest account — removed automatically after about a day.' if current_user.is_guest else current_user.email) }}
+
+    {% if saved %}<div class="callout callout--info" role="status">{{ ui.icon('info', class='') }}<p>Your password was changed.</p></div>{% endif %}
+    {% if errors.form or errors.delete %}<div class="callout callout--danger" role="alert">{{ ui.icon('warning', class='') }}<p>{{ errors.form or errors.delete }}</p></div>{% endif %}
+
+    <div class="settings-grid">
+      <section class="card p-4">
+        <h2>Your data</h2>
+        <p class="detail-note">Download every assessment, note and rating as a JSON file.</p>
+        <p class="mt-3"><a class="button" href="{{ url_for('account.export') }}">Download my data</a></p>
+      </section>
+
+      {% if not current_user.is_guest %}
+      <section class="card p-4">
+        <h2>Change password</h2>
+        <form method="post" action="{{ url_for('account.change_password') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% for name, label, auto in [('current', 'Current password', 'current-password'), ('password', 'New password', 'new-password'), ('confirm', 'Repeat new password', 'new-password')] %}
+            <label class="field">
+              <span class="field-label">{{ label }}</span>
+              <input class="input" type="password" name="{{ name }}" autocomplete="{{ auto }}" maxlength="128" required>
+              {% if errors[name] %}<span class="field-error" role="alert">{{ errors[name] }}</span>{% endif %}
+            </label>
+          {% endfor %}
+          <button class="button button--primary" type="submit">Change password</button>
+        </form>
+      </section>
+      {% endif %}
+
+      <section class="card p-4">
+        <h2>Delete account</h2>
+        <p class="detail-note">Permanently removes your account and every saved assessment. This cannot be undone.</p>
+        <details class="mt-3">
+          <summary class="button button--danger">Delete my account…</summary>
+          <form class="mt-3" method="post" action="{{ url_for('account.delete') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if not current_user.is_guest %}
+              <label class="field"><span class="field-label">Confirm with your password</span>
+                <input class="input" type="password" name="password" autocomplete="current-password" required></label>
+            {% endif %}
+            <button class="button button--danger" type="submit">Yes, delete everything</button>
+          </form>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}
