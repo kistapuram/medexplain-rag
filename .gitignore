@@ -26,3 +26,4 @@ Thumbs.db
 
 # Project brief, not part of the app
 *.docx
+.neon
