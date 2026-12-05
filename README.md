@@ -1,5 +1,9 @@
 # MedExplain-RAG
 
+**Live demo:** <https://medexplain-rag.onrender.com>
+
+*Hosted on a free plan: the first visit after a quiet spell can take up to a minute.*
+
 **An Evidence-Grounded Multimodal Framework for Explainable Preliminary Health Assessment**
 
 ## Description
